@@ -1141,12 +1141,21 @@ textarea:focus-visible {
     position: static;
   }
   .categories {
-    display: flex;
-    overflow: auto;
-    gap: 4px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
   .category-btn {
-    white-space: nowrap;
+    min-width: 0;
+    min-height: 44px;
+    align-self: start;
+    padding: 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .filter-panel h3 {
     font-size: 19px;
@@ -1236,6 +1245,17 @@ textarea:focus-visible {
   .catalog-items {
     grid-template-columns: 1fr;
   }
+  .catalog-shell > div {
+    min-width: 0;
+  }
+  .catalog-intro h2 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+  .search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
   .brochure-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1271,6 +1291,19 @@ textarea:focus-visible {
   }
   .cta h2 {
     font-size: 35px;
+  }
+  .catalog-item {
+    align-items: flex-start;
+    gap: 12px;
+    overflow-wrap: anywhere;
+  }
+  .catalog-item span {
+    min-width: 0;
+    flex: 1;
+  }
+  .catalog-item a {
+    flex-shrink: 0;
+    padding: 2px 0;
   }
 }
 .photo img,
@@ -1327,186 +1360,5 @@ textarea:focus-visible {
 @media (max-width: 480px) {
   .portfolio-tile .caption {
     min-height: 70px;
-  }
-}
-
-/* Responsive layout safeguards */
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-.wrap,
-.hero-inner,
-.split,
-.cards,
-.catalog-shell,
-.contact-grid,
-.footer-grid,
-.gallery-grid,
-.brochure-grid,
-.client-grid,
-.feature-list,
-.process {
-  min-width: 0;
-}
-.nav,
-.nav-inner,
-.links,
-.hero,
-.section,
-.cta,
-.footer,
-.page-hero {
-  width: 100%;
-}
-.links a,
-.footer-links a,
-.contact-block a {
-  overflow-wrap: anywhere;
-}
-@media (max-width: 900px) {
-  .nav-inner {
-    position: relative;
-  }
-  .links {
-    max-height: calc(100vh - 70px);
-    overflow-y: auto;
-  }
-  .links a {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-  }
-  .hero-inner {
-    align-items: start;
-  }
-  .hero-meta {
-    flex-wrap: wrap;
-  }
-  .hero-stat {
-    min-width: 0;
-  }
-  .cards,
-  .feature-list,
-  .process,
-  .gallery-grid {
-    min-width: 0;
-  }
-  .service-card,
-  .feature,
-  .gallery-tile,
-  .portfolio-tile,
-  .contact-info,
-  .form-panel {
-    min-width: 0;
-  }
-  .catalog-shell,
-  .catalog-items,
-  .categories,
-  .search,
-  .form-row {
-    min-width: 0;
-  }
-  .brochure-grid button {
-    min-width: 0;
-  }
-  .client-box {
-    overflow-wrap: anywhere;
-  }
-  .float-wa {
-    max-width: calc(100% - 24px);
-  }
-}
-@media (max-width: 600px) {
-  .hero-visual {
-    grid-template-columns: 1.25fr 0.75fr;
-  }
-  .hero-meta {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hero-stat strong {
-    display: block;
-  }
-  .hero-stat + .hero-stat {
-    padding-left: 14px;
-  }
-  .section-heading {
-    margin-bottom: 28px;
-  }
-  .section-heading h2,
-  .split h2,
-  .cta h2,
-  .catalog-intro h2,
-  .page-hero h1 {
-    overflow-wrap: anywhere;
-  }
-  .cards,
-  .feature-list,
-  .process,
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-  .client-grid,
-  .client-grid.clubs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .brochure-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .search {
-    align-items: stretch;
-  }
-  .search input {
-    width: 100%;
-  }
-  .catalog-item {
-    align-items: flex-start;
-  }
-  .cta .btn,
-  .split .btn,
-  .center .btn {
-    width: 100%;
-  }
-  .footer-bottom {
-    text-align: left;
-  }
-  .lightbox {
-    width: calc(100vw - 20px);
-  }
-}
-@media (max-width: 360px) {
-  .brand-title {
-    font-size: 15px;
-  }
-  .brand-sub {
-    letter-spacing: 0.28em;
-  }
-  .nav .nav-cta {
-    display: none;
-  }
-  .hero h1 {
-    font-size: 43px;
-  }
-  .hero-actions {
-    display: grid;
-  }
-  .hero-actions .btn {
-    width: 100%;
-  }
-  .hero-meta {
-    grid-template-columns: 1fr;
-  }
-  .hero-stat + .hero-stat {
-    border-left: 0;
-    border-top: 1px solid #d7b37b42;
-    padding-left: 0;
-    padding-top: 12px;
-  }
-  .client-grid,
-  .client-grid.clubs,
-  .brochure-grid {
-    grid-template-columns: 1fr;
   }
 }
