@@ -956,9 +956,8 @@ textarea:focus-visible {
   margin: auto;
   border: 1px solid #c5a469;
 }
-.founder-img img {
-  height: auto;
-  width: var(--iw);
+.portrait-layout .founder-img {
+  aspect-ratio: 0.77;
 }
 .portrait-layout {
   grid-template-columns: 0.8fr 1.2fr;
@@ -1307,13 +1306,22 @@ textarea:focus-visible {
   }
 }
 .photo img,
-.hero-visual .photo img,
-.founder-img img {
+.hero-visual .photo img {
   width: var(--iw);
   height: var(--ih);
   min-width: 0;
   max-width: none;
   object-fit: fill;
+}
+.founder-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 30%;
 }
 .event-portfolio {
   background: #fffdf9;
